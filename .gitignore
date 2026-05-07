@@ -1,0 +1,38 @@
+# SQL Server / Azure SQL
+*.bak
+*.log
+*.ldf
+*.mdf
+*.ndf
+
+# Connection strings and credentials
+*.config
+appsettings.json
+connectionstrings.json
+
+# PowerShell
+*.ps1xml
+
+# Reports
+reports/*.html
+reports/*.csv
+inventory/*.csv
+
+# Logs
+*.log
+
+# Azure credentials
+.azure/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Sensitive files
+passwords.txt
+credentials.txt
