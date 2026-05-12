@@ -4,8 +4,6 @@
 
 End-to-end Azure SQL Database administration toolkit covering deployment, security, performance optimization, backup/restore, and cost management using a **hybrid approach** of Azure Portal and automation scripts.
 
-**Real-world result:** Optimized e-commerce database from $850/month to $520/month (39% savings) while improving query performance by 45% through index optimization and tier right-sizing.
-
 ### Implementation Approach
 - **Provisioning**: Azure Portal for initial setup + ARM templates for repeatable deployments
 - **Security Configuration**: Portal-based firewall rules + T-SQL for authentication
@@ -18,49 +16,16 @@ End-to-end Azure SQL Database administration toolkit covering deployment, securi
 ## Features
 
 ### 🗄️ **Database Provisioning & Configuration**
-- Azure SQL Database deployment (Portal + ARM template)
-- Service tier selection and sizing guidance (DTU vs vCore)
-- Elastic Pool configuration for multi-tenant scenarios
-- Geo-replication setup for high availability
-- Connection string management
 
 ### 🔐 **Security & Access Control**
-- Firewall rule configuration (Portal + PowerShell)
-- Azure AD authentication setup
-- Transparent Data Encryption (TDE) enabled by default
-- Dynamic Data Masking for sensitive columns
-- Row-level security implementation (T-SQL)
-- SQL Auditing and Advanced Threat Protection
 
 ### ⚡ **Performance Optimization**
-- Service tier right-sizing (DTU/vCore analysis)
-- Index analysis and optimization (T-SQL scripts)
-- Query Performance Insight analysis (Portal)
-- Automatic tuning recommendations
-- Database Advisor insights implementation
-- Read replicas for read-heavy workloads
 
 ### 💾 **Backup & Disaster Recovery**
-- Automated backup verification
-- Point-in-time restore testing (Portal + PowerShell)
-- Long-term retention policy configuration
-- Geo-restore capability setup
-- Database copy for dev/test environments
 
 ### 💰 **Cost Optimization**
-- Service tier recommendations based on usage
-- Serverless tier for intermittent workloads
-- Reserved capacity purchasing guidance
-- Elastic Pool cost analysis
-- Storage optimization (backup compression)
 
 ### 📊 **Monitoring & Alerting**
-- Azure Monitor integration
-- Query performance tracking
-- DTU/vCore consumption alerts
-- Deadlock and blocking detection
-- Storage threshold monitoring
-- Failed connection alerts
 
 ---
 
