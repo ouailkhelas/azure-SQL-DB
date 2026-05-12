@@ -1,11 +1,5 @@
 # Azure SQL Database Administration & Performance Optimization
 
-**Complete SQL database management solution combining Azure Portal configuration with T-SQL scripts and PowerShell automation**
-
-![Azure](https://img.shields.io/badge/Azure-0078D4?logo=microsoft-azure&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL_Server-CC2927?logo=microsoft-sql-server&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?logo=powershell&logoColor=white)
-
 ## Overview
 
 End-to-end Azure SQL Database administration toolkit covering deployment, security, performance optimization, backup/restore, and cost management using a **hybrid approach** of Azure Portal and automation scripts.
@@ -70,85 +64,6 @@ End-to-end Azure SQL Database administration toolkit covering deployment, securi
 
 ---
 
-## Quick Start
-
-### Prerequisites
-
-- Azure subscription with Contributor access
-- Azure SQL Database created
-- SQL Server Management Studio (SSMS) or Azure Data Studio
-- PowerShell 7.0+ with Az module
-- Master connection string for admin access
-
-### Connect to Azure SQL Database
-
-**Via Azure Portal:**
-1. Portal → SQL databases → Select database
-2. Click "Query editor (preview)"
-3. Login with SQL authentication or Azure AD
-4. Run queries directly in browser
-
-**Via SSMS:**
-```
-Server: your-server.database.windows.net
-Authentication: SQL Server Authentication
-Login: sqladmin
-Password: Your_Password
-Database: your-database-name
-```
-
-**Via PowerShell:**
-```powershell
-# Install SqlServer module
-Install-Module -Name SqlServer -Force
-
-# Connect and run query
-Invoke-Sqlcmd -ServerInstance "your-server.database.windows.net" `
-    -Database "your-database" `
-    -Username "sqladmin" `
-    -Password "Your_Password" `
-    -Query "SELECT @@VERSION"
-```
-
----
-
-## Project Structure
-
-```
-azure-sql-database-admin/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── arm-templates/
-│   ├── sql-server-database.json       # ARM template for deployment
-│   └── parameters.json                # Parameter file
-├── scripts/
-│   ├── powershell/
-│   │   ├── Deploy-AzureSqlDb.ps1     # Automated deployment
-│   │   ├── Configure-Firewall.ps1     # Firewall rule automation
-│   │   ├── Test-DatabaseRestore.ps1   # Backup restore testing
-│   │   └── Get-DatabaseMetrics.ps1    # Performance metrics collection
-│   └── t-sql/
-│       ├── performance/
-│       │   ├── analyze-indexes.sql    # Index fragmentation analysis
-│       │   ├── missing-indexes.sql    # Missing index recommendations
-│       │   └── top-queries.sql        # Identify expensive queries
-│       ├── security/
-│       │   ├── create-users.sql       # User creation scripts
-│       │   ├── row-level-security.sql # RLS implementation
-│       │   └── dynamic-masking.sql    # Data masking setup
-│       └── monitoring/
-│           ├── check-deadlocks.sql    # Deadlock detection
-│           └── database-size.sql      # Storage usage analysis
-├── docs/
-│   ├── PORTAL_TASKS.md                # Azure Portal configuration guide
-│   ├── PERFORMANCE_TUNING.md          # Optimization best practices
-│   └── BACKUP_RESTORE.md              # DR procedures
-└── examples/
-    └── sample-queries.sql             # Common query patterns
-```
-
----
 
 ## Real-World Implementation
 
@@ -663,24 +578,6 @@ ALTER ROLE db_datareader ADD MEMBER [ReportingApp];
 DENY DELETE, INSERT, UPDATE ON SCHEMA::dbo TO [ReportingApp];
 ```
 
----
-
-## Cost Optimization Checklist
-
-- [ ] **Right-size service tier** based on 30-day DTU/vCore usage
-- [ ] **Enable serverless** for dev/test environments
-- [ ] **Use elastic pools** if managing 5+ databases with variable usage
-- [ ] **Apply Azure Hybrid Benefit** if you have SQL Server licenses
-- [ ] **Reduce backup retention** to minimum compliance requirement
-- [ ] **Delete unused databases** in dev/test subscriptions
-- [ ] **Use reserved capacity** for 1-3 year commitment (save 33-55%)
-- [ ] **Compress backups** using database compression
-- [ ] **Scale down during off-peak** hours (automation)
-- [ ] **Use read replicas** instead of duplicating entire database
-
-**Typical Savings:** 30-50% monthly cost reduction
-
----
 
 ## Monitoring Queries
 
@@ -723,59 +620,5 @@ WHERE ips.avg_fragmentation_in_percent > 30
 ORDER BY ips.avg_fragmentation_in_percent DESC;
 ```
 
----
 
-## Disaster Recovery Testing
 
-### Monthly DR Drill Checklist
-
-1. **Geo-Restore Test** (Portal)
-   - Restore database to different region
-   - Verify data integrity
-   - Test application connectivity
-   - Document RTO (time to restore)
-
-2. **Point-in-Time Restore** (PowerShell script)
-   - Restore to 6 hours ago
-   - Run data validation queries
-   - Measure restoration time
-
-3. **Failover Test** (if using geo-replication)
-   - Initiate manual failover to secondary
-   - Verify application switches connection strings
-   - Measure failover time (should be < 30 seconds)
-   - Failback to primary
-
-4. **Document Results**
-   - RTO achieved vs target
-   - RPO achieved vs target
-   - Issues encountered
-   - Action items for improvement
-
----
-
-## Contributing
-
-Contributions welcome! Focus areas:
-- Additional T-SQL performance tuning scripts
-- Azure Automation runbooks for common tasks
-- Cost optimization recommendations
-- Security hardening scripts
-
-## License
-
-MIT License - see [LICENSE](LICENSE) file
-
-## Certifications
-
-Built by an **AZ-104 certified Azure Administrator** with expertise in:
-- Azure SQL Database administration
-- Performance tuning and optimization
-- Backup and disaster recovery
-- Security and compliance
-
----
-
-**Deployment Time:** 1-2 hours for initial setup  
-**Ongoing Maintenance:** ~4 hours/month for monitoring and optimization  
-**Typical Cost Savings:** 30-50% through right-sizing and optimization
